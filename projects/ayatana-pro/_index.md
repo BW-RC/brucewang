@@ -1,51 +1,73 @@
 ---
 type: project
-status: dev
-phase: P0-blocking
-stack: [nextjs-16, tailwind-v4, framer-motion, supabase, wechat]
+status: pivot
+phase: A-pivot-foundation
+stack: [taro-4, nextjs-16, tailwind-v4, supabase, wechat-miniprogram]
 location: /Users/bigmac/Desktop/ayatana-pro
-tags: [wechat, h5, saas, ai-recommendation, b2b2c]
+tags: [wechat, miniprogram, b2b2c, saas, ai-recommendation, taro]
 created: 2026-04-12
 updated: 2026-05-07
 ---
-# Ayatana Pro — 智慧配酒 H5 SaaS
+# Ayatana Pro — 智慧配酒 B2B2C 餐厅导购 SaaS
 
-> Ayatana 智慧配酒 H5 应用。微信扫码 → 选菜 → AI 推荐配酒 → 下单。同时建立用户酒水 MBTI 画像。当前阶段：**核心配酒流程 7 个页面已开发完成 + 编译验证 0 错误**；**P0 blocking** = Supabase 实际连接（schema/seed 跑起来 + .env.local 接真实 key）。
+> **2026-05-07 重大方向校准（PRD v0.3 → v0.4）**：从 C 端 H5 配酒电商 → B2B2C 餐厅导购微信小程序。客人不向 Ayatana 付款，餐厅自己结账。MBTI 从测试型 → 行为驱动。加入 3 层后台 + 会员中台跨场景 profile。当前阶段：**Phase A — Pivot Foundation**，需要 Taro 4 选型拍板 + v0.3 代码资产清点。
 
 ## State
-- **Phase:** dev — 配酒主流程完整，需要接生产数据库
-- **Stack:** Next.js 16 (App Router) + Tailwind CSS v4 + Framer Motion 12 + Supabase (PostgreSQL)
-- **Design doc:** `/Users/bigmac/Desktop/claude/claude/docs/superpowers/specs/2026-04-12-ayatana-pro-design.md`
-- **Routes built:** 10 个（/s/[code], /pairing, /pairing/dishes, /pairing/taste, /pairing/recommend, /pairing/wine/[id], /pairing/checkout, /pairing/success, /, layout）
-- **AI 算法:** `lib/recommend.ts` — 三维评分 + MBTI 权重；`lib/mbti.ts` — 被动积累 + 衰减 + 16 型判定
+- **Phase:** A — Pivot Foundation（v0.3 stack 落定 → v0.4 微信小程序架构迁移启动）
+- **Stack 旧 (v0.3)**：Next.js 16 + Tailwind v4 + Framer Motion 12 + Supabase
+- **Stack 新 (v0.4)**：Taro 4（小程序）+ Next.js 16（Web 后台）+ Supabase + Node 后端
+- **Existing assets to preserve**：`lib/recommend.ts`（三维评分算法）+ `lib/mbti.ts`（行为引擎，换输入源即可）
+- **配套小程序（v0.4 新增）**：客人 / 员工 / 商家三个小程序 + Web 总后台
+- **Design doc**：`/Users/bigmac/Desktop/claude/claude/docs/superpowers/specs/2026-04-12-ayatana-pro-design.md`（v0.3 时代，部分需更新）
 
 ## Open Threads (gaps / blockers)
-- [ ] **P0：Supabase 实际连接** — 创建项目、跑 `data/schema.sql` + `data/seed.sql`、更新 `.env.local`
-- [ ] **P1：微信 OAuth** — 当前 mock 跳过，需要公众号配置 + `/api/auth/wechat`
-- [ ] **P1：MBTI 个人页** — `app/profile/page.tsx` + `history/page.tsx`，完整 MBTI 报告 + 历史
-- [ ] **P2：员工看板** — `app/staff/page.tsx`，佣金展示
-- [ ] **P2：管理后台** — 餐厅管理 / 酒单 / MBTI 文案 / 二维码生成
-- [ ] **P3：支付对接** — 微信支付 / 有赞，MVP 先 alert
-- [ ] **P3：生产部署** — Docker + 国内云
-- [ ] **没有获客 / 增长机制 PRD** — 餐厅怎么签？怎么扩盘？这块策略缺
-- [ ] **酒水 SKU 数据缺** — seed 只有 5 款，正式上线要扩
 
-## Key Files
-- `app/pairing/layout.tsx` — ⭐ 核心 layout（PairingProvider + 视图路由 + 页面过渡）
-- `lib/recommend.ts` — 配酒推荐算法
-- `lib/mbti.ts` — MBTI 引擎
+### P0（开工前必须解）
+- [ ] **Taro 4 vs uni-app 选型** — 推荐 Taro，需拍板
+- [ ] **v0.3 Next.js 代码资产清点** — 算法层保留；UI 层是重写还是 Taro 适配？
+- [ ] **种子餐厅** — 第一家试点是哪家？时间表？（Stone Sal 言盐 是真合作还是 demo seed？）
+- [ ] **会员中台 schema 设计** — Supabase 9 张表是否够；跨场景 profile 数据模型
+
+### P1（MVP 期）
+- [ ] **餐厅库存数据来源** — 餐厅自己更新 / 供应单同步 / 实时 API？
+- [ ] **客人下单激励数值** — 积分汇率 + MBTI 进度加成具体值
+- [ ] **登录引导节奏** — 价值兑现节点逼登录的策略
+- [ ] **有赞 API 集成评估** — fork 还是 wait
+- [ ] **服务员"已上酒"事件 truth source** — 漏录率风险，UX 兜底设计
+
+### P2（扩盘期）
+- [ ] **多门店连锁逻辑** — 一个品牌 N 个店的数据隔离 / 汇总
+- [ ] **CS / 反馈通道**
+- [ ] **数据隐私 / 合规说明**（跨场景 profile）
+- [ ] **OCR 扫小票** research backlog
+- [ ] **抖音小程序适配** 长期
+
+## v0.3 已完成 (sunk asset, 部分迁移)
+- ✅ 配酒 7 步全流程 H5 页面
+- ✅ AI 推荐三维算法 (`lib/recommend.ts`)
+- ✅ MBTI 16 型引擎 + 衰减机制 (`lib/mbti.ts`)
+- ✅ 编译验证通过 (Next.js 16 build 0 错误)
+- ✅ Supabase 9 张表 schema + 5 款酒 seed
+- ⚠️ **未接生产数据库** — Supabase 真连接当时是 P0，**v0.4 仍需要**
+
+## Key Files (v0.3 留存)
+- `app/pairing/layout.tsx` — 核心 layout（PairingProvider + 视图路由 + 页面过渡）
+- `lib/recommend.ts` — 配酒推荐算法（保留，迁后端服务）
+- `lib/mbti.ts` — MBTI 引擎（保留，输入源换为行为信号）
 - `lib/types.ts` — 全部 TypeScript interface
-- `data/schema.sql` — 9 张表
+- `data/schema.sql` — 9 张表（v0.4 需扩餐厅库存 / 订单流转 / 跨场景 profile / 积分等级）
 - `data/seed.sql` — 16 型 MBTI + 1 餐厅 + 5 道菜 + 2 酒庄 + 5 款酒
 
 ## See Also
-- [[ayatana-pro/prd]] — 产品规划 + 版本历史
+- [[ayatana-pro/prd]] — v0.4 完整 PRD + 决策对照表 + 版本历史
 - [[projects/_index]]
+- [[reference_gbrain_vault]]
 
 ---
 
 ## Timeline
-- **2026-05-07** | 入 vault — gbrain schema 应用时建立项目页。状态：dev 完成核心流程，等待 Supabase 接入。
-- **2026-04 中后期** | 编译验证通过 — `npm run build` 0 错误 0 警告，所有 10 路由生成。进入 Supabase 接入前的最后状态。
-- **2026-04 中** | 配酒 7 步全流程 + MBTI 引擎完成 — landing / dishes / taste / recommend / wine / checkout / success 全部 ship。
-- **2026-04-12** | 项目启动 — design doc 完成，技术栈选定 Next.js 16 + Tailwind v4 + Supabase。
+- **2026-05-07** | **PRD v0.3 → v0.4 重大方向校准** — 与用户对齐：迁微信小程序、MBTI 行为驱动、客人不付款、3 层后台、会员中台、双保险下单流程、积分激励替换。详见 prd.md v0.4 决策对照表。
+- **2026-05-07** | 入 vault — gbrain schema 应用时建立项目页。
+- **2026-04 中后期** | v0.3 编译验证通过 — `npm run build` 0 错误 0 警告，所有 10 路由生成。
+- **2026-04 中** | v0.2 配酒 7 步全流程 + MBTI 引擎 + 三维推荐算法落地。
+- **2026-04-12** | v0.1 项目启动 — design doc 完成，技术栈选定 Next.js 16 + Tailwind v4 + Supabase。
