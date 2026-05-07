@@ -1,0 +1,241 @@
+{
+  "main": {
+    "id": "097ba332d7d0af5a",
+    "type": "split",
+    "children": [
+      {
+        "id": "8305a1663aeefa53",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8b43173b6e5bf114",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Welcome.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Welcome"
+            }
+          }
+        ]
+      },
+      {
+        "id": "43093688fcd9cd9b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9a6b97ee8f2908c3",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "1e77425b75a76471",
+    "type": "split",
+    "children": [
+      {
+        "id": "2780d0603789852b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4027acd411678bee",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "67d5d1e60fe78158",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "c3317a4fa696a9c6",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "356ca23855fcaa36",
+    "type": "split",
+    "children": [
+      {
+        "id": "450bb2868b4bf600",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "f7663b802c5549c2",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Welcome.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Welcome"
+            }
+          },
+          {
+            "id": "24a78600bb3a9a3b",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Welcome.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Welcome"
+            }
+          },
+          {
+            "id": "4c10130caea7c711",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "01a363193a7a733f",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "86724822b8838261",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Welcome.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Welcome"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "8b43173b6e5bf114",
+  "lastOpenFiles": [
+    "companies/yanibest.md",
+    "agent/README.md",
+    "archive/README.md",
+    "inbox/README.md",
+    "prompts/README.md",
+    "sources/README.md",
+    "hiring/README.md",
+    "household/README.md",
+    "daily/README.md",
+    "personal/README.md",
+    "programs/README.md",
+    "media/README.md",
+    "civic/README.md",
+    "org/README.md",
+    "sops/README.md",
+    "research/README.md",
+    "writing/README.md",
+    "concepts/README.md",
+    "ideas/README.md",
+    "projects/README.md",
+    "meetings/README.md",
+    "deals/README.md",
+    "companies/README.md",
+    "people/README.md",
+    "schema.md",
+    "RESOLVER.md",
+    "sops",
+    "research",
+    "daily",
+    "concepts",
+    "projects/Yanibest",
+    "projects/IceMonster",
+    "projects",
+    "people",
+    "agent",
+    "archive"
+  ]
+}
