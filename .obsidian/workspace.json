@@ -110,7 +110,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Welcome.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -120,7 +119,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for Welcome"
+              "title": "Backlinks"
             }
           },
           {
@@ -129,12 +128,11 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Welcome.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from Welcome"
+              "title": "Outgoing links"
             }
           },
           {
@@ -172,13 +170,12 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Welcome.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline of Welcome"
+              "title": "Outline"
             }
           }
         ]
@@ -199,8 +196,23 @@
       "bases:Create new base": false
     }
   },
-  "active": "8b43173b6e5bf114",
+  "active": "9a6b97ee8f2908c3",
   "lastOpenFiles": [
+    "projects/ayatana-pro/code-audit.md",
+    "research/Stock Analysis/position-tracker.md",
+    "research/Stock Analysis/TENB.md",
+    "research/sports-betting-catalysts.md",
+    "research/Stock Analysis/SRAD.md",
+    "research/Stock Analysis/trading-workflow.md",
+    "research/situational-awareness.md",
+    "research/situational-awareness.pdf",
+    "research/Stock Analysis/_index.md",
+    "research/Stock Analysis/VCX.md",
+    "research/Stock Analysis/DXYZ.md",
+    "research/Stock Analysis/DRAM.md",
+    "research/Stock Analysis/BE.md",
+    "research/Stock Analysis",
+    "Welcome.md",
     "projects/Yanibest/pr-opportunities.md",
     "projects/water-sort.md",
     "projects/block-blast.md",
@@ -217,25 +229,10 @@
     "projects/free-fridge/prd.md",
     "projects/free-fridge/_index.md",
     "projects/free-fridge",
-    "projects/_index.md",
-    "companies/yanibest.md",
-    "agent/README.md",
-    "archive/README.md",
-    "inbox/README.md",
-    "prompts/README.md",
-    "sources/README.md",
-    "hiring/README.md",
-    "household/README.md",
-    "daily/README.md",
-    "personal/README.md",
-    "programs/README.md",
-    "media/README.md",
     "sops",
     "research",
     "daily",
     "concepts",
-    "projects/Yanibest",
-    "projects/IceMonster",
-    "projects"
+    "projects/Yanibest"
   ]
 }

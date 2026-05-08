@@ -23,10 +23,11 @@ updated: 2026-05-07
 ## Open Threads (gaps / blockers)
 
 ### P0（开工前必须解）
-- [ ] **Taro 4 vs uni-app 选型** — 推荐 Taro，需拍板
-- [ ] **v0.3 Next.js 代码资产清点** — 算法层保留；UI 层是重写还是 Taro 适配？
+- [x] **Taro 4 选型** — ✅ 用户拍板 2026-05-08（Taro 4，看中未来多端）
+- [x] **v0.3 Next.js 代码资产清点** — ✅ 见 [[ayatana-pro/code-audit]]，70% 可复用
 - [ ] **种子餐厅** — 第一家试点是哪家？时间表？（Stone Sal 言盐 是真合作还是 demo seed？）
-- [ ] **会员中台 schema 设计** — Supabase 9 张表是否够；跨场景 profile 数据模型
+- [ ] **会员中台 schema 增补** — 现有 9 张表 + 增加 5 张（积分 / 等级 / 酒庄推广 / 订单源 / 连锁分组）
+- [ ] **UI/UX 方向定调** — 待用户从 3 个候选中选（Modern Editorial / Modern Asian Luxury / Distillation）
 
 ### P1（MVP 期）
 - [ ] **餐厅库存数据来源** — 餐厅自己更新 / 供应单同步 / 实时 API？
@@ -60,12 +61,14 @@ updated: 2026-05-07
 
 ## See Also
 - [[ayatana-pro/prd]] — v0.4 完整 PRD + 决策对照表 + 版本历史
+- [[ayatana-pro/code-audit]] — v0.3 代码资产审计 + Taro 4 迁移工作量
 - [[projects/_index]]
 - [[reference_gbrain_vault]]
 
 ---
 
 ## Timeline
+- **2026-05-08** | **Taro 4 选型拍板** + 代码审计完成 — v0.3 代码 70% 可复用，详见 [[ayatana-pro/code-audit]]。算法 + 类型 + schema 直接搬，UI 重写。预估 Phase A+B = 5-8 周。
 - **2026-05-07** | **PRD v0.3 → v0.4 重大方向校准** — 与用户对齐：迁微信小程序、MBTI 行为驱动、客人不付款、3 层后台、会员中台、双保险下单流程、积分激励替换。详见 prd.md v0.4 决策对照表。
 - **2026-05-07** | 入 vault — gbrain schema 应用时建立项目页。
 - **2026-04 中后期** | v0.3 编译验证通过 — `npm run build` 0 错误 0 警告，所有 10 路由生成。
