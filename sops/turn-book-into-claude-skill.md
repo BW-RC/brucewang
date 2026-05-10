@@ -9,10 +9,26 @@ source: how-to-ai.guide infographic, refined by Rowschild + Claude 2026-05-10
 
 > 5 步流程，平均 5-15 分钟出一个可调用 skill。**不只是"把书读完"，而是把书的方法封装成可重复调用的工具。** 适用于工具书 / 方法论书；不适用于小说 / 回忆录 / 历史叙事。
 
-## 适用条件
+## 适用条件 — 工具级 vs 思想级（Rowschild 2026-05-10 补丁）
+
+**不是所有书都该做成 skill**。先做这个分类：
+
+| 类型 | 特征 | 录入方式 |
+|------|------|---------|
+| **工具级**（skill-able）| 有可重复方法 / 步骤 / 决策框架 / 检查清单 | 走完整 SOP → 出 skill |
+| **思想级**（concept-only）| 经验回忆 / 哲学思辨 / 原则启发 / 公式推导 | 只存 `concepts/[book].md`，不做 skill |
+
 **测试题**：能用编号步骤描述这本书的方法吗？
-- ✅ 可以 → 这本书 skill-able
-- ❌ 不能（只能讲故事 / 引发感受 / 罗列史实）→ 不是这个流程的目标
+- ✅ 可以 → 工具级，走完整 SOP
+- ⚠️ 部分可以（有些原则但很多是 anecdote）→ 思想级，提取**原则清单**入 concepts/，不做 skill
+- ❌ 不能（只能讲故事 / 引发感受 / 罗列史实）→ 思想级，提取**核心论点**入 concepts/
+
+**例子**：
+- Pragmatic Programmer / DDD / Mom Test / GTD → 工具级 ✅
+- Design of Design (Brooks) / 工程控制论 (钱学森) / 红楼梦 → 思想级（前两本提取原则，后者读着玩）
+- The Lean Startup → 介于之间（思想多于流程，但 build-measure-learn 可走简化版 SOP）
+
+**为什么这区分重要**：思想级书强行做成 skill 会得到一个"装腔作势的 fortune cookie generator"——总在不该 fire 的时候 fire，输出空话。思想级的价值在**自己读时引发关联**，不在 procedural execution。
 
 ## 第 1 步：选书
 选**有可重复框架**的书。优先级：
