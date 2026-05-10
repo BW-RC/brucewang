@@ -27,7 +27,7 @@ updated: 2026-05-07
 - [x] **v0.3 Next.js 代码资产清点** — ✅ 见 [[ayatana-pro/code-audit]]，70% 可复用
 - [ ] **种子餐厅** — 第一家试点是哪家？时间表？（Stone Sal 言盐 是真合作还是 demo seed？）
 - [ ] **会员中台 schema 增补** — 现有 9 张表 + 增加 5 张（积分 / 等级 / 酒庄推广 / 订单源 / 连锁分组）
-- [ ] **UI/UX 方向定调** — 待用户从 3 个候选中选（Modern Editorial / Modern Asian Luxury / Distillation）
+- [x] **UI/UX 方向定调** — ✅ 2026-05-10 用户选 Modern Editorial（详 [[ayatana-pro/ui-ux-spec]]）
 
 ### P1（MVP 期）
 - [ ] **餐厅库存数据来源** — 餐厅自己更新 / 供应单同步 / 实时 API？
@@ -68,6 +68,7 @@ updated: 2026-05-07
 ---
 
 ## Timeline
+- **2026-05-10** | **UI/UX 方向定调 + posd-diagnose 实战** — 选 Modern Editorial（详 [[ayatana-pro/ui-ux-spec]]）；用 [[skills/posd-diagnose]] 审 lib/recommend.ts + lib/mbti.ts，识别 P0 重构项（55/45 阈值跨文件泄漏 / clamp 公式重复 10+ 次 / origin silent special case）。
 - **2026-05-08** | **Taro 4 选型拍板** + 代码审计完成 — v0.3 代码 70% 可复用，详见 [[ayatana-pro/code-audit]]。算法 + 类型 + schema 直接搬，UI 重写。预估 Phase A+B = 5-8 周。
 - **2026-05-07** | **PRD v0.3 → v0.4 重大方向校准** — 与用户对齐：迁微信小程序、MBTI 行为驱动、客人不付款、3 层后台、会员中台、双保险下单流程、积分激励替换。详见 prd.md v0.4 决策对照表。
 - **2026-05-07** | 入 vault — gbrain schema 应用时建立项目页。
