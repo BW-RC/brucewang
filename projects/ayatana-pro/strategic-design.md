@@ -270,13 +270,78 @@ export class UserLevel {
 
 ---
 
-## 7. Open Threads（用户 review 后定）
+## 7. Open Threads — 用户 2026-05-11 拍板结果
 
-- [ ] `apps/api/` 用 NestJS 还是 Fastify？（NestJS 更适合 DDD 风格 + 有 module decorator；Fastify 更轻）
-- [ ] Domain Event bus 的具体实现（in-process / Supabase pg_notify / 外接 NATS / Redis Streams）
-- [ ] `@ayatana/core` 内 Pairing 和 Member 是同一个 npm 包还是拆两个？（默认同一个，更新协同）
-- [ ] Sponsorship boost 在 Pairing Engine 还是 Member Profile 读？（默认 Pairing，因为它是评分维度而非用户属性）
-- [ ] Analytics 长期方案：Mixpanel（云）vs Metabase（自托管 BI）
+- [x] **后端框架**：✅ **NestJS**（用户拍板 2026-05-11）— DDD-friendly + module decorator + 内置 EventEmitter 直接对接 Outbox
+- [x] **Domain Event bus**：✅ **Transactional Outbox + NestJS EventEmitter**（Claude 决定 2026-05-11）
+  - 详见 §8 Event Bus 设计
+- [x] **`@ayatana/core` 包结构**：✅ **单包**（用户拍板 2026-05-11）— Pairing + Member 同包，更新协同，但内部目录隔离
+- [x] **Sponsorship boost 归属**：✅ **Pairing Engine 维度**（用户拍板 2026-05-11）— 它是评分维度，不是用户属性
+- [x] **Analytics 长期方案**：✅ **MVP 阶段 skip**（用户拍板 2026-05-11）— 中国大陆部署，Mixpanel 不适配（境外+合规），Metabase 短期可不上。**Phase B 用 SQL views + Next.js 后台直查 Supabase 即可**。数据规模起来后再评估 Metabase 自托管（阿里云）/ 神策 / 易观
+
+---
+
+## 8. Event Bus 设计（决策细节）
+
+**模式**：Transactional Outbox + NestJS EventEmitter（短期）→ 可演进到 outbox worker（长期）
+
+```
+┌─────────────────────────────────────────────────────────┐
+│ NestJS Service (例: OrderService.markPoured)            │
+│                                                         │
+│  await db.transaction(async (tx) => {                   │
+│    tx.update(orders).set({status: 'poured'})            │
+│    tx.insert(domain_events).values({                    │
+│      event_type: 'WinePoured',                          │
+│      aggregate_id: orderId,                             │
+│      payload: { userId, wineId, ... },                  │
+│      occurred_at: now()                                 │
+│    })                                                   │
+│  })                                                     │
+│                                                         │
+│  // Trigger same-process listener immediately           │
+│  eventEmitter.emit('WinePoured', payload)               │
+│                                                         │
+│  // (Optional) pg_notify('domain_events', id)           │
+│  // 给跨进程 worker 用                                   │
+└─────────────────────────────────────────────────────────┘
+                       │
+        ┌──────────────┴──────────────┐
+        ▼                             ▼
+┌──────────────────┐         ┌──────────────────┐
+│ Same-process     │         │ Outbox Worker    │
+│ listener         │         │ (NestJS task /   │
+│ (Phase B 默认)   │         │  external proc)  │
+│ - MBTI ingest    │         │ - 失败重试       │
+│ - Points apply   │         │ - 死信队列       │
+│ - Level recompute│         │ - 跨服务广播     │
+└──────────────────┘         └──────────────────┘
+```
+
+**为什么这个选择**：
+1. **Supabase Postgres 已经在**，不引入新基础设施
+2. **事务保证** — Order 写入和 Event 写入在同一 tx，绝不丢
+3. **MVP 阶段同步处理** — EventEmitter 立即触发 listener，简单可调试
+4. **演进路径明确** — 后期接 worker 处理跨进程消费 / 重试 / 死信，schema 不动
+5. **不选 NATS / Redis Streams**：MVP 阶段引入消息队列是过度工程（Second-System Effect 警告），等流量真起来再加
+
+**Schema**（加进 schema-additions migration 0015）：
+```sql
+CREATE TABLE domain_events (
+  id              BIGSERIAL PRIMARY KEY,
+  event_type      TEXT NOT NULL,           -- 'WinePoured' / 'PointsEarned' / 'LevelUp'
+  aggregate_type  TEXT NOT NULL,           -- 'Order' / 'PointsLedger' / 'UserLevel'
+  aggregate_id    UUID NOT NULL,
+  payload         JSONB NOT NULL,
+  occurred_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+  processed_at    TIMESTAMPTZ,             -- worker 标记处理完
+  retry_count     INTEGER NOT NULL DEFAULT 0,
+  last_error      TEXT
+);
+CREATE INDEX idx_events_unprocessed ON domain_events(processed_at, occurred_at)
+  WHERE processed_at IS NULL;
+CREATE INDEX idx_events_aggregate ON domain_events(aggregate_type, aggregate_id);
+```
 
 ---
 
@@ -294,3 +359,4 @@ export class UserLevel {
 
 ## Timeline
 - **2026-05-11** | Strategic Design v1 完成 — 9 BC 识别 / 2 Core + 4 Supporting + 3 Generic 分类 / Context Map 11 条关系 / `@ayatana/core` 包结构定 / P0-P2 重构清单与 schema 对齐。下一步：用户 review → Taro 4 monorepo 脚手架。
+- **2026-05-11 (晚)** | Strategic Design v1 收口 — 5 个 Open Thread 全部拍板：NestJS / Outbox+EventEmitter / 单包 / Sponsorship 归 Pairing / Analytics MVP skip。§8 Event Bus 设计落档，含 `domain_events` 表 schema（建议加进 migration 0015）。可开 Taro 4 monorepo 脚手架。
