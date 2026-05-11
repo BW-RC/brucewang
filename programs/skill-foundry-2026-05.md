@@ -111,3 +111,4 @@ Brooks 和钱学森看似没 skill 直接 fire，但他们的"思想框架"在 r
 - **2026-05-11** | DDD 入 vault + 3 个并列 skill（model / strategic / tactical）装好
 - **2026-05-11** | Brooks Design of Design + 钱学森 工程控制论 入 vault（思想级，no skill）
 - **2026-05-11** | Phase 1 收官，写本程序文档；下一步进 ayatana-pro Phase B
+- **2026-05-11 (晚)** | Vault 配 GitHub 云备份：remote 加 `https://github.com/BW-RC/brucewang.git` (Private)，`gh auth login` HTTPS web browser 流程完成认证，12 commits 全部 push 上去。之后每次 vault 写完只需 `git push`。Memory 存 `reference_vault_github_remote.md`。
