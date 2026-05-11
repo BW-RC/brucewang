@@ -198,6 +198,13 @@
   },
   "active": "9a6b97ee8f2908c3",
   "lastOpenFiles": [
+    "skills/ddd-tactical/SKILL.md",
+    "skills/ddd-strategic/SKILL.md",
+    "skills/ddd-model/SKILL.md",
+    "skills/ddd-tactical",
+    "skills/ddd-strategic",
+    "skills/ddd-model",
+    "concepts/domain-driven-design.md",
     "skills/pragprog-diagnose/SKILL.md",
     "skills/pragprog-diagnose",
     "concepts/pragmatic-programmer.md",
@@ -225,14 +232,7 @@
     "research/Stock Analysis/BE.md",
     "research/Stock Analysis",
     "Welcome.md",
-    "projects/Yanibest/pr-opportunities.md",
-    "projects/water-sort.md",
-    "projects/block-blast.md",
-    "projects/screw-workshop/prd.md",
     "projects/screw-workshop",
-    "projects/ayatana-pro",
-    "projects/free-fridge",
-    "sops",
-    "research"
+    "projects/ayatana-pro"
   ]
 }
