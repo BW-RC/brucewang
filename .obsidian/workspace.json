@@ -198,6 +198,8 @@
   },
   "active": "9a6b97ee8f2908c3",
   "lastOpenFiles": [
+    "concepts/engineering-cybernetics.md",
+    "concepts/design-of-design.md",
     "skills/ddd-tactical/SKILL.md",
     "skills/ddd-strategic/SKILL.md",
     "skills/ddd-model/SKILL.md",
@@ -229,9 +231,7 @@
     "research/Stock Analysis/VCX.md",
     "research/Stock Analysis/DXYZ.md",
     "research/Stock Analysis/DRAM.md",
-    "research/Stock Analysis/BE.md",
     "research/Stock Analysis",
-    "Welcome.md",
     "projects/screw-workshop",
     "projects/ayatana-pro"
   ]
